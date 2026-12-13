@@ -1,0 +1,23 @@
+{
+  "name": "agentic-engineering-referenz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Referenz von Keels.one: Coding-Agenten mit verbindlichen Regeln – ADRs, Spec-driven Development, Architekturregeln als Tests und Nachweise aus der Pipeline.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check:types": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check:architecture": "depcruise src --config .dependency-cruiser.cjs",
+    "sbom": "npx --yes @cyclonedx/cyclonedx-npm --output-format JSON --output-file sbom.cdx.json --omit dev",
+    "ci": "npm run check:types && npm test && npm run check:architecture"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "dependency-cruiser": "^18.9.1",
+    "typescript": "^6.0.3"
+  }
+}

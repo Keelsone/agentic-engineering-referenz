@@ -1,0 +1,36 @@
+# CI: Typen, Tests, Architekturregeln (ADR-0002), SBOM und Schwachstellen (ADR-0003).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Typen
+        run: npm run check:types
+      - name: Tests
+        run: npm test
+      - name: Architekturregeln
+        run: npm run check:architecture
+      - name: Schwachstellen prüfen
+        run: npm audit --audit-level=high
+      - name: SBOM erzeugen
+        run: npm run sbom
+      - name: SBOM ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom.cdx.json

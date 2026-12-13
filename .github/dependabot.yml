@@ -1,0 +1,11 @@
+# ADR-0003: Updates für Abhängigkeiten und GitHub Actions wöchentlich vorschlagen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
