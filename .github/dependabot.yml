@@ -5,6 +5,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # dependency-cruiser unterstützt TypeScript 7.0 nicht; die Architekturregeln (ADR-0002) würden
+      # dann nichts mehr prüfen und trotzdem grün melden. Freigeben, sobald dependency-cruiser es unterstützt.
+      - dependency-name: typescript
+        versions: [">=7.0.0 <7.1.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
